@@ -12,3 +12,7 @@ __pycache__/
 .vscode/
 *.swp
 .DS_Store
+
+# thinkleet.net post content (not part of the code repo)
+post_esp32c6_wifi_range.py
+draft_esp32c6_wifi_range.md
