@@ -11,9 +11,7 @@ The C6 is the reason this exists.  It does WiFi 6 and native WPA3-SAE, which mos
 ```
 firmware/target/   The practice target.  Builds wifi_range.bin.
 firmware/client/   The companion attacker.  Builds wifi_client.bin.
-case/              3D-printable enclosure.
 diagrams/          Wiring and layout.
-draft_esp32c6_wifi_range.md   The full write-up.
 ```
 
 Both firmwares assume the same board: an ESP32-C6-WROOM, four WS2812B LEDs on GPIO6, and a tactile button to GND on GPIO9.  Flash one board with the target, another with the client.
