@@ -10,6 +10,36 @@
 #define PORTAL_IP  "192.168.4.1"
 #define DNS_PORT   53
 
+// thinkleet amber-phosphor CRT theme, shared by every served page.  Lives in
+// snprintf format strings, so CSS percent signs are doubled.
+#define THEME_CSS \
+    "*{box-sizing:border-box}" \
+    "body{font-family:'Courier New',monospace;background:#0b0a08;color:#ffb000;" \
+         "max-width:520px;margin:0 auto;padding:26px 18px;line-height:1.5;" \
+         "text-shadow:0 0 4px rgba(255,176,0,.55)}" \
+    "body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:9;" \
+         "background:repeating-linear-gradient(rgba(0,0,0,0) 0 2px,rgba(0,0,0,.28) 2px 3px)}" \
+    ".crt{border:1px solid #a06a00;padding:18px;" \
+         "box-shadow:0 0 14px rgba(255,176,0,.22),inset 0 0 34px rgba(255,176,0,.05)}" \
+    "h1{color:#ff8c00;text-shadow:0 0 9px rgba(255,140,0,.75);margin:0;font-size:1.5em;letter-spacing:2px}" \
+    ".tag{color:#a06a00;font-size:.78em;margin:2px 0 16px}" \
+    ".sub{margin:0 0 14px;padding-bottom:6px;border-bottom:1px solid #a06a00}" \
+    ".blink{animation:b 1s steps(1) infinite}@keyframes b{50%%{opacity:0}}" \
+    "label{display:block;margin-top:14px}" \
+    "input{width:100%%;padding:9px;margin-top:4px;background:#140f06;color:#ffb000;" \
+          "border:1px solid #a06a00;font-family:inherit;text-shadow:inherit}" \
+    "input:focus{outline:none;border-color:#ffb000;box-shadow:0 0 8px rgba(255,176,0,.45)}" \
+    "button{margin-top:20px;padding:10px 22px;background:#ffb000;color:#1a1200;border:0;" \
+           "font-weight:bold;font-family:inherit;cursor:pointer;box-shadow:0 0 12px rgba(255,176,0,.5)}" \
+    ".hint{color:#a06a00;font-size:12px}a{color:#ff8c00}"
+
+#define THEME_HEAD(title) \
+    "<!DOCTYPE html><html><head><meta charset='utf-8'>" \
+    "<meta name='viewport' content='width=device-width,initial-scale=1'>" \
+    "<title>" title "</title><style>" THEME_CSS "</style></head><body><div class='crt'>" \
+    "<h1>THINKLEET<span class='blink'>_</span></h1>" \
+    "<p class='tag'>// my boredom = your entertainment</p>"
+
 static httpd_handle_t server         = NULL;
 static TaskHandle_t   dns_task_handle = NULL;
 
@@ -96,27 +126,18 @@ static esp_err_t settings_get_handler(httpd_req_t *req) {
     html_escape(e_easy, sizeof(e_easy), config_get_pass_easy());
     html_escape(e_hard, sizeof(e_hard), config_get_pass_hard());
 
-    static char page[2400];
+    static char page[4096];
     snprintf(page, sizeof(page),
-        "<!DOCTYPE html><html><head><meta charset='utf-8'>"
-        "<meta name='viewport' content='width=device-width,initial-scale=1'>"
-        "<title>Client Target Settings</title><style>"
-        "body{font-family:monospace;background:#111;color:#0ff;max-width:480px;margin:40px auto;padding:20px}"
-        "h1{color:#ff6600}label{display:block;margin-top:14px}"
-        "input{width:100%%;box-sizing:border-box;padding:8px;margin-top:4px;"
-              "background:#000;color:#0ff;border:1px solid #0ff;font-family:monospace}"
-        "button{margin-top:18px;padding:10px 18px;background:#0ff;color:#000;border:0;font-weight:bold}"
-        ".hint{color:#888;font-size:12px}"
-        "</style></head><body>"
-        "<h1>// Client Target</h1>"
-        "<p>The AP and passwords this client tries to connect to.</p>"
+        THEME_HEAD("thinkleet // client")
+        "<p class='sub'>CLIENT // TARGET CONFIG</p>"
+        "<p class='hint'>The AP and passwords this client tries to connect to.</p>"
         "<form method='POST' action='/'>"
         "<label>Target SSID<input name='ssid' maxlength='31' value='%s'></label>"
         "<label>Easy password<input name='pw_easy' maxlength='63' value='%s'></label>"
         "<label>Hard password<input name='pw_hard' maxlength='63' value='%s'></label>"
         "<p class='hint'>Passwords must be 8-63 characters. SSID 1-31.</p>"
         "<button type='submit'>Save</button></form>"
-        "</body></html>",
+        "</div></body></html>",
         e_ssid, e_easy, e_hard);
 
     httpd_resp_set_type(req, "text/html");
@@ -155,12 +176,11 @@ static esp_err_t settings_post_handler(httpd_req_t *req) {
 
     httpd_resp_set_type(req, "text/html");
     if (err) {
-        char page[512];
+        char page[2048];
         snprintf(page, sizeof(page),
-            "<!DOCTYPE html><html><head><meta charset='utf-8'><style>"
-            "body{font-family:monospace;background:#111;color:#f33;max-width:480px;margin:40px auto;padding:20px}"
-            "a{color:#0ff}</style></head><body><h1>// Error</h1><p>%s</p>"
-            "<p><a href='/'>&larr; back</a></p></body></html>", err);
+            THEME_HEAD("thinkleet // error")
+            "<p class='sub'>ERROR</p><p>%s</p>"
+            "<p><a href='/'>&larr; back</a></p></div></body></html>", err);
         httpd_resp_send(req, page, HTTPD_RESP_USE_STRLEN);
         return ESP_OK;
     }
@@ -170,14 +190,14 @@ static esp_err_t settings_post_handler(httpd_req_t *req) {
     config_set_pass_hard(hard);
     config_save();
 
-    httpd_resp_send(req,
-        "<!DOCTYPE html><html><head><meta charset='utf-8'><style>"
-        "body{font-family:monospace;background:#111;color:#0ff;max-width:480px;margin:40px auto;padding:20px}"
-        "a{color:#0ff}</style></head><body><h1>// Saved</h1>"
+    char page[2048];
+    snprintf(page, sizeof(page),
+        THEME_HEAD("thinkleet // saved")
+        "<p class='sub'>SAVED</p>"
         "<p>Target settings updated and stored.</p>"
         "<p>Switch back to handshake mode (press the button) to start connecting.</p>"
-        "<p><a href='/'>&larr; settings</a></p></body></html>",
-        HTTPD_RESP_USE_STRLEN);
+        "<p><a href='/'>&larr; settings</a></p></div></body></html>");
+    httpd_resp_send(req, page, HTTPD_RESP_USE_STRLEN);
     return ESP_OK;
 }
 
