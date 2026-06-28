@@ -70,7 +70,7 @@ USB GND ────────────────────────
 
 ## Firmware
 
-Full source is on GitHub at [repo link]. Here is a walkthrough of the key pieces.
+Full source is on GitHub at [github.com/zero7608/wifi-dojo](https://github.com/zero7608/wifi-dojo). Here is a walkthrough of the key pieces.
 
 ### Structure
 
