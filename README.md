@@ -14,7 +14,7 @@ firmware/client/   The companion attacker.  Builds wifi_client.bin.
 diagrams/          Wiring and layout.
 ```
 
-Both firmwares assume the same board: an ESP32-C6-WROOM, four WS2812B LEDs on GPIO6, and a tactile button to GND on GPIO9.  Flash one board with the target, another with the client.
+Both firmwares assume the same board: a Nano ESP32-C6 v1.0, four WS2812B LEDs on GPIO6, and a tactile button to GND on GPIO9.  Flash one board with the target, another with the client.
 
 ## The target (`firmware/target`)
 
@@ -46,11 +46,11 @@ idf.py build
 idf.py -p /dev/ttyACM0 flash monitor
 ```
 
-Swap `target` for `client` to do the second board.  The WROOM module has no onboard USB, so you need a USB-UART adapter (CH340, CP2102, CH343, or similar) wired to TX, RX, and GND.
+Swap `target` for `client` to do the second board.  The Nano ESP32-C6 has two USB-C ports, one of them wired to an onboard CH343 USB-to-serial chip, so no external programmer is needed.  Plug into the CH343 port and it shows up as `/dev/ttyACM0`.
 
 ## Wiring
 
-Everything runs at 3.3V from an AMS1117 except the LED strip, which takes 5V straight off USB.  GPIO6 drives the LED data line through a 300 ohm resistor.  GPIO9 reads the button with the internal pullup.  Full diagram and parts list live in the write-up.
+The Nano ESP32-C6 has an onboard 3.3V regulator, so there's no separate LDO to add.  The WS2812B strip takes 5V off the board's 5V pin, GPIO6 drives its data line through a 300 ohm resistor, and GPIO9 reads the button with the internal pullup.  Full diagram and parts list live in the write-up.
 
 Leave GPIO8 alone.  It sets the ROM boot mode on the C6.  Tie it to 3.3V or let it float, and connect nothing to it.
 
