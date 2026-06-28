@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" width="800" height="520">
+  <style>
+    text { font-family: monospace; fill: #e0e0e0; }
+    .label { font-size: 12px; }
+    .title { font-size: 14px; font-weight: bold; fill: #ff6600; }
+    .pin   { font-size: 10px; fill: #aaaaaa; }
+    .note  { font-size: 11px; fill: #888888; font-style: italic; }
+    .warn  { font-size: 11px; fill: #ff4444; }
+  </style>
+
+  <!-- Background -->
+  <rect width="800" height="520" fill="#1a1a1a"/>
+  <text x="20" y="28" class="title">ESP32-C6 WiFi Practice Range -- Wiring Diagram</text>
+
+  <!-- ── USB Power Bank ── -->
+  <rect x="20" y="50" width="120" height="70" rx="6" fill="#2a2a2a" stroke="#555" stroke-width="1.5"/>
+  <text x="80" y="72" class="label" text-anchor="middle">USB</text>
+  <text x="80" y="88" class="label" text-anchor="middle">Power Bank</text>
+  <text x="80" y="104" class="label" text-anchor="middle">5V out</text>
+  <!-- 5V rail out -->
+  <circle cx="140" cy="68" r="4" fill="#ff4444"/>
+  <circle cx="140" cy="100" r="4" fill="#333333"/>
+  <text x="148" y="71" class="pin">5V</text>
+  <text x="148" y="103" class="pin">GND</text>
+
+  <!-- ── 5V power rail (red) ── -->
+  <!-- from bank 5V to AMS1117 in and WS2812B VCC -->
+  <line x1="140" y1="68" x2="260" y2="68" stroke="#ff4444" stroke-width="2"/>
+  <line x1="260" y1="68" x2="260" y2="120" stroke="#ff4444" stroke-width="2"/>
+  <!-- branch to WS2812B -->
+  <line x1="260" y1="68" x2="620" y2="68" stroke="#ff4444" stroke-width="2"/>
+  <line x1="620" y1="68" x2="620" y2="120" stroke="#ff4444" stroke-width="2"/>
+
+  <!-- ── GND rail (black) ── -->
+  <line x1="140" y1="100" x2="760" y2="100" stroke="#555555" stroke-width="2"/>
+  <!-- verticals to each component GND -->
+  <line x1="270" y1="100" x2="270" y2="200" stroke="#555555" stroke-width="1.5" stroke-dasharray="4,2"/>
+  <line x1="430" y1="100" x2="430" y2="200" stroke="#555555" stroke-width="1.5" stroke-dasharray="4,2"/>
+  <line x1="630" y1="100" x2="630" y2="120" stroke="#555555" stroke-width="1.5"/>
+  <line x1="760" y1="100" x2="760" y2="330" stroke="#555555" stroke-width="1.5" stroke-dasharray="4,2"/>
+
+  <!-- ── Dev board onboard LDO note ── -->
+  <rect x="210" y="120" width="130" height="60" rx="6" fill="#2a2a2a" stroke="#888" stroke-width="1.5" stroke-dasharray="4,2"/>
+  <text x="275" y="143" class="pin" text-anchor="middle" fill="#888">onboard LDO</text>
+  <text x="275" y="159" class="pin" text-anchor="middle" fill="#888">(inside dev board)</text>
+
+  <!-- ── 3.3V rail (orange) from dev board 3V3 pin ── -->
+  <circle cx="340" cy="140" r="4" fill="#ff9900"/>
+  <text x="348" y="143" class="pin">3V3 pin</text>
+  <line x1="340" y1="140" x2="430" y2="140" stroke="#ff9900" stroke-width="2"/>
+  <line x1="430" y1="140" x2="430" y2="200" stroke="#ff9900" stroke-width="2"/>
+
+  <!-- 100uF cap on LED 5V rail -->
+  <line x1="560" y1="68" x2="560" y2="88" stroke="#aaaaaa" stroke-width="1.5"/>
+  <line x1="553" y1="88" x2="567" y2="88" stroke="#aaaaaa" stroke-width="2"/>
+  <line x1="553" y1="93" x2="567" y2="93" stroke="#aaaaaa" stroke-width="2"/>
+  <line x1="560" y1="93" x2="560" y2="100" stroke="#555555" stroke-width="1.5"/>
+  <text x="572" y="92" class="pin">100uF</text>
+
+  <!-- ── ESP32-C6-WROOM-N4R2 ── -->
+  <rect x="370" y="200" width="160" height="180" rx="6" fill="#2a3a2a" stroke="#4a8a4a" stroke-width="2"/>
+  <text x="450" y="225" class="label" text-anchor="middle">ESP32-C6</text>
+  <text x="450" y="241" class="label" text-anchor="middle">WROOM-N4R2</text>
+  <!-- VDD33 -->
+  <circle cx="370" cy="260" r="4" fill="#ff9900"/>
+  <text x="362" y="263" class="pin" text-anchor="end">VDD33</text>
+  <!-- GND -->
+  <circle cx="370" cy="290" r="4" fill="#555555"/>
+  <text x="362" y="293" class="pin" text-anchor="end">GND</text>
+  <!-- GPIO6 (LED data) -->
+  <circle cx="530" cy="250" r="4" fill="#00aaff"/>
+  <text x="538" y="253" class="pin">GPIO6</text>
+  <!-- GPIO8 note -->
+  <circle cx="530" cy="275" r="4" fill="#ff4444"/>
+  <text x="538" y="278" class="pin warn">GPIO8 -- DO NOT CONNECT</text>
+  <!-- GPIO9 (button) -->
+  <circle cx="530" cy="300" r="4" fill="#00ff88"/>
+  <text x="538" y="303" class="pin">GPIO9</text>
+
+  <!-- connect VDD33 to 3.3V rail -->
+  <line x1="370" y1="260" x2="430" y2="260" stroke="#ff9900" stroke-width="2"/>
+  <line x1="430" y1="200" x2="430" y2="290" stroke="#ff9900" stroke-width="2"/>
+  <!-- GND connection -->
+  <line x1="370" y1="290" x2="340" y2="290" stroke="#555555" stroke-width="1.5"/>
+  <line x1="340" y1="290" x2="340" y2="100" stroke="#555555" stroke-width="1.5" stroke-dasharray="4,2"/>
+
+  <!-- ── WS2812B Strip ── -->
+  <rect x="570" y="120" width="140" height="80" rx="6" fill="#2a2a3a" stroke="#6666aa" stroke-width="1.5"/>
+  <text x="640" y="148" class="label" text-anchor="middle">WS2812B</text>
+  <text x="640" y="164" class="label" text-anchor="middle">LED Strip (x4)</text>
+  <!-- VCC -->
+  <circle cx="570" cy="140" r="4" fill="#ff4444"/>
+  <text x="558" y="143" class="pin" text-anchor="end">VCC</text>
+  <!-- GND -->
+  <circle cx="570" cy="165" r="4" fill="#555555"/>
+  <text x="558" y="168" class="pin" text-anchor="end">GND</text>
+  <!-- DATA IN -->
+  <circle cx="570" cy="190" r="4" fill="#00aaff"/>
+  <text x="558" y="193" class="pin" text-anchor="end">DATA</text>
+
+  <!-- WS2812B VCC from 5V rail -->
+  <line x1="570" y1="140" x2="620" y2="140" stroke="#ff4444" stroke-width="2"/>
+  <line x1="620" y1="120" x2="620" y2="165" stroke="#ff4444" stroke-width="2"/>
+  <!-- WS2812B GND -->
+  <line x1="570" y1="165" x2="630" y2="165" stroke="#555555" stroke-width="1.5"/>
+
+  <!-- ── 300 ohm resistor on data line ── -->
+  <line x1="530" y1="250" x2="560" y2="250" stroke="#00aaff" stroke-width="1.5"/>
+  <rect x="560" y="244" width="30" height="12" rx="3" fill="#2a2a2a" stroke="#00aaff" stroke-width="1.5"/>
+  <text x="575" y="238" class="pin" text-anchor="middle">300R</text>
+  <line x1="590" y1="250" x2="610" y2="250" stroke="#00aaff" stroke-width="1.5"/>
+  <line x1="610" y1="250" x2="610" y2="190" stroke="#00aaff" stroke-width="1.5"/>
+  <line x1="570" y1="190" x2="610" y2="190" stroke="#00aaff" stroke-width="1.5"/>
+
+  <!-- ── Tactile Button ── -->
+  <rect x="680" y="280" width="100" height="70" rx="6" fill="#2a2a2a" stroke="#888" stroke-width="1.5"/>
+  <text x="730" y="305" class="label" text-anchor="middle">Tactile</text>
+  <text x="730" y="321" class="label" text-anchor="middle">Button</text>
+  <!-- pin A to GPIO9 -->
+  <circle cx="680" cy="300" r="4" fill="#00ff88"/>
+  <text x="668" y="303" class="pin" text-anchor="end">A</text>
+  <!-- pin B to GND -->
+  <circle cx="680" cy="330" r="4" fill="#555555"/>
+  <text x="668" y="333" class="pin" text-anchor="end">B</text>
+
+  <!-- GPIO9 to button pin A -->
+  <line x1="530" y1="300" x2="680" y2="300" stroke="#00ff88" stroke-width="1.5"/>
+  <!-- button GND -->
+  <line x1="680" y1="330" x2="760" y2="330" stroke="#555555" stroke-width="1.5"/>
+
+  <!-- ── Notes ── -->
+  <text x="20" y="390" class="note">* GPIO9 internal pullup enabled in firmware -- no external resistor needed</text>
+  <text x="20" y="408" class="note">* WS2812B data driven at 3.3V from GPIO -- add 74AHCT125 level shifter if LEDs flicker</text>
+  <text x="20" y="426" class="note">* All GND connections share common rail back to USB GND</text>
+  <text x="20" y="444" class="warn">* GPIO8 must remain floating or tied to 3.3V -- controls ROM boot mode</text>
+
+  <!-- ── Legend ── -->
+  <text x="20" y="475" class="title" style="font-size:12px">Legend</text>
+  <line x1="20" y1="490" x2="50" y2="490" stroke="#ff4444" stroke-width="2"/>
+  <text x="56" y="494" class="pin">5V power</text>
+  <line x1="120" y1="490" x2="150" y2="490" stroke="#ff9900" stroke-width="2"/>
+  <text x="156" y="494" class="pin">3.3V power</text>
+  <line x1="240" y1="490" x2="270" y2="490" stroke="#555555" stroke-width="2"/>
+  <text x="276" y="494" class="pin">GND</text>
+  <line x1="320" y1="490" x2="350" y2="490" stroke="#00aaff" stroke-width="2"/>
+  <text x="356" y="494" class="pin">data</text>
+  <line x1="400" y1="490" x2="430" y2="490" stroke="#00ff88" stroke-width="2"/>
+  <text x="436" y="494" class="pin">GPIO / signal</text>
+</svg>

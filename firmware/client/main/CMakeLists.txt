@@ -1,0 +1,21 @@
+idf_component_register(
+    SRCS
+        "app_main.c"
+        "button.c"
+        "leds.c"
+        "sta.c"
+        "config_portal.c"
+        "config.c"
+    INCLUDE_DIRS
+        "."
+    REQUIRES
+        led_strip
+        esp_wifi
+        esp_netif
+        esp_event
+        nvs_flash
+        driver
+        esp_http_server
+        esp_timer
+        lwip
+)
